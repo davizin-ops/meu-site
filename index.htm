@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Central Brasil</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    #relogio {
+      font-size: 60px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      background: #1e293b;
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #38bdf8;
+    }
+
+    p {
+      margin-top: 10px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Central Brasil ⏰</h1>
+
+  <div id="relogio">00:00:00</div>
+
+  <p>Horário oficial de Brasília</p>
+
+  <script>
+    function atualizarRelogio() {
+      const agora = new Date();
+
+      const horario = agora.toLocaleTimeString('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+
+      document.getElementById("relogio").textContent = horario;
+    }
+
+    setInterval(atualizarRelogio, 1000);
+    atualizarRelogio();
+  </script>
+
+</body>
+</html>
